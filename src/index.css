@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn/ui tokens */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+
+    /* ── Shop design tokens ── */
+    --color-ink:           #1A1A1A;
+    --color-subtle:        #6B7280;
+    --color-border-light:  #E5E5E5;
+    --color-image-placeholder: #ECECEB;
+
+    /* Filter pills */
+    --pill-height:        28px;
+    --pill-radius:        999px;
+    --pill-gap:           6px;
+    --pill-padding-x:     10px;
+    --pill-padding-y:     6px;
+    --pill-bg:            #EFEFEE;
+    --card-width:        364px;
+    --card-height:       260px;
+    --card-radius:       12px;
+    --card-border-color: #E5E5E5;
+    --card-grid-gap:     16px;
+
+    /* Card image placeholder */
+    --card-image-height: 150px;
+
+    /* Sidebar */
+    --sidebar-width:        280px;
+    --sidebar-padding:      20px;
+    --sidebar-radius:       12px;
+    --sidebar-gap:          24px;
+
+    /* Filter section */
+    --filter-section-gap:   12px;
+    --filter-label-size:    12px;
+    --filter-label-spacing: 0.06em;
+
+    /* Search input */
+    --search-height:        37px;
+    --search-padding-x:     12px;
+    --search-padding-y:     10px;
+    --search-radius:        8px;
+
+    /* Checkbox */
+    --checkbox-size:        18px;
+    --checkbox-radius:      4px;
+    --checkbox-border:      1.5px solid var(--color-ink);
+
+    /* Toggle */
+    --toggle-width:         38px;
+    --toggle-height:        22px;
+    --toggle-padding:       2px;
+    --toggle-thumb-size:    18px;
+    --toggle-off-bg:        #D1D5DB;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ── Component classes ── */
+@layer components {
+  /* Sidebar container */
+  .filter-sidebar {
+    width: var(--sidebar-width);
+    padding: var(--sidebar-padding);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--sidebar-radius);
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sidebar-gap);
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  /* Section label (MATERIAL, TYPE…) */
+  .filter-section-label {
+    font-size: var(--filter-label-size);
+    font-weight: 600;
+    letter-spacing: var(--filter-label-spacing);
+    text-transform: uppercase;
+    color: var(--color-subtle);
+    margin: 0;
+  }
+
+  /* Search input */
+  .filter-search {
+    width: 100%;
+    height: var(--search-height);
+    padding: var(--search-padding-y) var(--search-padding-x);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--search-radius);
+    font-size: 14px;
+    color: var(--color-ink);
+    background: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+  }
+  .filter-search::placeholder {
+    color: var(--color-subtle);
+  }
+  .filter-search:focus {
+    border-color: var(--color-ink);
+  }
+
+  /* Custom checkbox box */
+  .checkbox-box {
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    border-radius: var(--checkbox-radius);
+    border: var(--checkbox-border);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .checkbox-box[data-checked="true"] {
+    background: var(--color-ink);
+  }
+
+  /* Toggle track */
+  .toggle-track {
+    width: var(--toggle-width);
+    height: var(--toggle-height);
+    border-radius: 9999px;
+    padding: var(--toggle-padding);
+    background: var(--toggle-off-bg);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .toggle-track[aria-checked="true"] {
+    background: var(--color-ink);
+  }
+
+  /* Toggle thumb */
+  .toggle-thumb {
+    width: var(--toggle-thumb-size);
+    height: var(--toggle-thumb-size);
+    border-radius: 9999px;
+    background: #ffffff;
+    transition: transform 0.2s;
+  }
+  .toggle-thumb[data-checked="true"] {
+    transform: translateX(16px);
+  }
+
+  /* Filter pill */
+  .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pill-gap);
+    height: var(--pill-height);
+    border-radius: var(--pill-radius);
+    padding: var(--pill-padding-y) var(--pill-padding-x);
+    background: var(--pill-bg);
+    border: none;
+    font-size: 13px;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+
+  .filter-pill-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: var(--color-subtle);
+    line-height: 1;
+  }
+  .filter-pill-remove:hover {
+    color: var(--color-ink);
+  }
+
+  /* Product grid */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, var(--card-width));
+    gap: var(--card-grid-gap);
+  }
+
+  /* Product card */
+  .product-card {
+    width: var(--card-width);
+    height: var(--card-height);
+    border-radius: var(--card-radius);
+    border: 1px solid var(--card-border-color);
+    background: #ffffff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.15s;
+    opacity: 1;
+  }
+  .product-card:hover {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  .product-card[data-selected="true"] {
+    border-color: var(--color-ink);
+  }
+
+  /* Image placeholder */
+  .product-image-placeholder {
+    width: var(--card-image-width, 100%);
+    height: var(--card-image-height);
+    background: var(--color-image-placeholder);
+    flex-shrink: 0;
+  }
+}
